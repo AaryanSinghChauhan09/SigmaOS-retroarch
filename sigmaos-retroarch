@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# sigmaos-retroarch — SigmaOS RetroArch launcher.
+#
+# Launches RetroArch (libretro frontend) with optional config dir via
+# SIGMAOS_RETROARCH_CONFIG. All arguments are forwarded.
+set -euo pipefail
+
+usage() {
+    cat <<'USAGE'
+sigmaos-retroarch — SigmaOS RetroArch launcher
+
+Usage: sigmaos-retroarch [retroarch-args...]
+
+Candidates: retroarch, retroarch-gl
+Set SIGMAOS_RETROARCH_APPS="app1:app2" to override.
+Set SIGMAOS_RETROARCH_CONFIG=/path to use a dedicated config dir.
+USAGE
+}
+
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+    usage
+    exit 0
+fi
+
+IFS=':' read -ra apps <<< "${SIGMAOS_RETROARCH_APPS:-retroarch:retroarch-gl}"
+ra=""
+for app in "${apps[@]}"; do
+    if command -v "$app" >/dev/null 2>&1; then ra="$app"; break; fi
+done
+[[ -n "$ra" ]] || { echo "[sigmaos-retroarch] retroarch not installed" >&2; exit 1; }
+
+if [[ -n "${SIGMAOS_RETROARCH_CONFIG:-}" ]]; then
+    mkdir -p "$SIGMAOS_RETROARCH_CONFIG"
+    export XDG_CONFIG_HOME="$SIGMAOS_RETROARCH_CONFIG"
+fi
+
+exec "$ra" "$@"
