@@ -1,6 +1,6 @@
 ---
 name: sigmaos-retroarch-maintenance
-description: Maintain SigmaOS-retroarch (sigmaos): RetroArch libretro frontend launcher.
+description: "Maintain SigmaOS-retroarch (sigmaos): RetroArch libretro frontend launcher."
 ---
 
 # SigmaOS-retroarch Maintenance & Parity Skill
