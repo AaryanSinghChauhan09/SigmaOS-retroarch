@@ -7,6 +7,18 @@
 - **Tests:** `tests/` present
 - **Provides:** `retroarch_launcher`
 
+## CLI
+
+```
+sigmaos-retroarch — SigmaOS RetroArch launcher
+
+Usage: sigmaos-retroarch [retroarch-args...]
+
+Candidates: retroarch, retroarch-gl
+Set SIGMAOS_RETROARCH_APPS="app1:app2" to override.
+Set SIGMAOS_RETROARCH_CONFIG=/path to use a dedicated config dir.
+```
+
 ## Next milestone
 
 desktop integration
