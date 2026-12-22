@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  retroarch_launcher
+- Provides:  `retroarch_launcher`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
